@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio BTS SIO SISR - [Ton Nom]</title>
+    <!-- Bootstrap CSS pour responsive -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts pour un look moderne -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome pour icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- AOS pour animations on scroll -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.8) !important;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+        .navbar.scrolled {
+            background-color: #000 !important;
+        }
+        .nav-link {
+            color: #fff !important;
+            font-weight: 600;
+        }
+        .hero {
+            height: 100vh;
+            background: linear-gradient(to bottom, #007bff, #000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://source.unsplash.com/random/1920x1080/?network') no-repeat center/cover;
+            opacity: 0.3;
+        }
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        .skill-item {
+            background: #333;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .skill-item:hover {
+            transform: scale(1.05);
+        }
+        .project-card {
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+        .project-img {
+            height: 200px;
+            object-fit: cover;
+        }
+        .filter-buttons {
+            margin-bottom: 40px;
+        }
+        .btn-filter {
+            margin: 5px;
+            background: #007bff;
+            border: none;
+        }
+        .contact-form {
+            max-width: 600px;
+            margin: auto;
+        }
+        footer {
+            background: #000;
+            padding: 20px;
+            text-align: center;
+        }
+        /* Parallax effect */
+        .parallax-bg {
+            background-image: url('https://source.unsplash.com/random/1920x1080/?tech');
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">[Ton Nom] - BTS SIO SISR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#accueil">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#apropos">À Propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#bts">BTS SIO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#competences">Compétences</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#outils">Outils</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#parcours-pro">Parcours Pro</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#parcours-scolaire">Parcours Scolaire</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projets">Projets</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero" data-aos="fade-in">
+        <div class="container position-relative">
+            <h1 class="display-1">Salut, moi c'est [Ton Nom]</h1>
+            <p class="lead">Étudiant en 2ème année de BTS SIO option SISR 👨‍💻</p>
+            <a href="#apropos" class="btn btn-light btn-lg">Découvrir mon portfolio</a>
+        </div>
+    </section>
+
+    <!-- À Propos -->
+    <section id="apropos" class="section" data-aos="fade-up">
+        <div class="container">
+            <h2>À Propos 🗨️</h2>
+            <p>Je suis actuellement étudiant en 2ème année de BTS SIO (Services Informatiques aux Organisations) option SISR (Solutions d’Infrastructure, Systèmes et Réseaux). Passionné par les réseaux, la sécurité et les infrastructures IT, je présente ici mes compétences, projets et parcours.</p>
+        </div>
+    </section>
+
+    <!-- BTS SIO -->
+    <section id="bts" class="section parallax parallax-bg" data-aos="zoom-in">
+        <div class="container">
+            <h2>Qu'est-ce que le BTS SIO 🎓 ?</h2>
+            <p>Le BTS SIO forme aux métiers d'administrateur réseau ou développeur. Option SISR : Focus sur les infrastructures, systèmes et réseaux.</p>
+            <h4>Option SISR</h4>
+            <ul>
+                <li>Administrateur systèmes et réseaux</li>
+                <li>Informaticien support et déploiement</li>
+                <li>Technicien d’infrastructure</li>
+                <!-- Ajoute plus -->
+            </ul>
+        </div>
+    </section>
+
+    <!-- Compétences -->
+    <section id="competences" class="section" data-aos="fade-right">
+        <div class="container">
+            <h2>Mes Compétences SISR 👨‍💻</h2>
+            <div class="skills-grid">
+                <div class="skill-item"><i class="fas fa-network-wired"></i> Réseaux (TCP/IP, VLAN, Cisco)</div>
+                <div class="skill-item"><i class="fas fa-server"></i> Systèmes (Windows Server, Linux)</div>
+                <div class="skill-item"><i class="fas fa-shield-alt"></i> Sécurité (Firewalls, VPN)</div>
+                <div class="skill-item"><i class="fas fa-cloud"></i> Virtualisation (VMware, Docker)</div>
+                <!-- Ajoute tes compétences -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Outils -->
+    <section id="outils" class="section" data-aos="fade-left">
+        <div class="container">
+            <h2>Mes Outils / Logiciels ⚙️</h2>
+            <div class="skills-grid">
+                <div class="skill-item"><i class="fab fa-github"></i> GitHub</div>
+                <div class="skill-item"><i class="fas fa-code"></i> VS Code</div>
+                <div class="skill-item"><i class="fas fa-tools"></i> Wireshark</div>
+                <div class="skill-item"><i class="fas fa-firewall"></i> PfSense</div>
+                <!-- Ajoute tes outils -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Parcours Pro -->
+    <section id="parcours-pro" class="section parallax parallax-bg" data-aos="fade-up">
+        <div class="container">
+            <h2>Mon Parcours Professionnel 🤵</h2>
+            <!-- Ajoute tes expériences, comme stages -->
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card project-card">
+                        <div class="card-body">
+                            <h5>Stage 1ère année</h5>
+                            <p>[Description]</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Plus -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Parcours Scolaire -->
+    <section id="parcours-scolaire" class="section" data-aos="fade-up">
+        <div class="container">
+            <h2>Mon Parcours Scolaire 🎓</h2>
+            <!-- Ajoute ton parcours -->
+        </div>
+    </section>
+
+    <!-- Projets -->
+    <section id="projets" class="section" data-aos="fade-up">
+        <div class="container">
+            <h2>Projets 🚧</h2>
+            <div class="filter-buttons text-center">
+                <button class="btn btn-filter">Tous</button>
+                <button class="btn btn-filter">Réseaux</button>
+                <button class="btn btn-filter">Sécurité</button>
+                <!-- Filtres -->
+            </div>
+            <div class="row" id="projects-container">
+                <div class="col-md-4">
+                    <div class="card project-card">
+                        <img src="https://source.unsplash.com/random/300x200/?network" class="project-img" alt="Projet">
+                        <div class="card-body">
+                            <h5>[Nom Projet]</h5>
+                            <p>[Description]</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Ajoute projets -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section" data-aos="fade-up">
+        <div class="container">
+            <h2>Contact ✉️</h2>
+            <form class="contact-form">
+                <div class="mb-3">
+                    <input type="text" class="form-control" placeholder="Nom">
+                </div>
+                <div class="mb-3">
+                    <input type="email" class="form-control" placeholder="Email">
+                </div>
+                <div class="mb-3">
+                    <textarea class="form-control" rows="5" placeholder="Message"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Envoyer</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 [Ton Nom]. Tous droits réservés.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200 });
+
+        // Smooth scroll
+        document.querySelectorAll('a.nav-link').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Form simulation
+        document.querySelector('.contact-form').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('Message envoyé !');
+        });
+
+        // Project filters (simple example)
+        const filters = document.querySelectorAll('.btn-filter');
+        filters.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Implement filter logic here
+                console.log('Filter:', btn.textContent);
+            });
+        });
+    </script>
+</body>
+</html>
